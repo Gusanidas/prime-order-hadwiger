@@ -71,6 +71,7 @@ This work was done with AI assistance, from OpenAI's Codex and Anthropic's Claud
 | [`formalization.yaml`](formalization.yaml) | Sources, authorship, automation, review status, limitations. |
 | [`PrimeCirculants/`](PrimeCirculants/) | The proof library, 15 files. |
 | [`Checks.lean`](Checks.lean) | Prints the main signatures and fails the build if any listed theorem uses an axiom outside the expected list. |
+| [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) | Runs Palomar's own mechanical verification on GitHub for every push to `main`. |
 
 The library states its theorems with a structure `PrimeCirculants.ShallowModel G n` ([`Minor.lean`](PrimeCirculants/Minor.lean)), which packages the branch sets and the four conditions. `Solution.lean` unpacks it, so the structure does not appear in `Challenge.lean`.
 
@@ -93,6 +94,8 @@ Not checked:
 - Palomar's own sandboxed verification.
 - A build from a fresh clone with `lake exe cache get`, and a build of Mathlib from source.
 - The rendering of `Challenge.lean` on the registry page.
+
+The workflow in `.github/workflows/palomar-preflight.yml` runs Palomar's own mechanical verification on GitHub. It had not run when this commit was made.
 
 ## Reproduce
 
