@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeOrderHadwiger.prime_transitive_hadwiger",
+    "PrimeOrderHadwiger.prime_transitive_tiling",
+    "PrimeOrderHadwiger.prime_circulant_hadwiger",
+    "PrimeOrderHadwiger.prime_circulant_tiling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

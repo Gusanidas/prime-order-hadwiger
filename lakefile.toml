@@ -1,0 +1,23 @@
+name = "prime_circulants"
+version = "0.1.0"
+defaultTargets = ["PrimeCirculants", "Challenge", "Solution", "Checks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "PrimeCirculants"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Checks"
+roots = ["Checks"]
