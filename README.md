@@ -1,63 +1,53 @@
 # Hadwiger's conjecture for vertex-transitive graphs of prime order with independence number at most 2
 
-A Lean 4 proof, laid out for the [Palomar registry](https://palomar-registry.org).
-The statements to audit are in [`Challenge.lean`](Challenge.lean). They use Mathlib definitions only.
+**AI-assisted work.** The proof, the Lean code and this text were written by AI agents (OpenAI's Codex and Anthropic's Claude). The human author, Alejandro Alvarez, chose the problem, directed the agents and is responsible for the submission. No human mathematician has refereed the statements or the proof. The proof's correctness rests on Lean's kernel.
 
-Author: Alejandro Alvarez. This work was done with AI assistance: the proof and all the Lean code were written by AI agents, OpenAI's Codex and Anthropic's Claude, directed by the author. See [How this was made](#how-this-was-made).
+A Lean 4 proof for the [Palomar registry](https://palomar-registry.org). The statements to audit are in [`Challenge.lean`](Challenge.lean), which uses Mathlib definitions only.
 
-## What is proved
+## Result
 
-Hadwiger's conjecture says that every graph $G$ has the complete graph $K_{\chi(G)}$ as a minor, where $\chi(G)$ is the chromatic number.
+Hadwiger's conjecture says that every graph $G$ has $K_{\chi(G)}$ as a minor.
 
-**Theorem 1** (`prime_transitive_hadwiger`). Let $G$ be a vertex-transitive graph with a prime number of vertices and independence number at most 2. Then $G$ has a $K_{\chi(G)}$ minor in which every branch set is a single vertex or the two ends of an edge.
+Let $G$ be a vertex-transitive graph with a prime number $p$ of vertices and independence number at most 2.
 
-**Theorem 2** (`prime_transitive_tiling`). If moreover the order $p$ is odd and $G$ is not complete, then $\chi(G)=(p+1)/2$, and the branch sets can be chosen to partition $V(G)$ into one vertex and $(p-1)/2$ edges.
+1. `prime_transitive_hadwiger`: $G$ has a $K_{\chi(G)}$ minor in which every branch set is a vertex or an edge.
+2. `prime_transitive_tiling`: if $p$ is odd and $G$ is not complete, then $\chi(G)=(p+1)/2$, and the branch sets can be chosen to partition $V(G)$ into one vertex and $(p-1)/2$ edges.
+3. `prime_circulant_hadwiger`, `prime_circulant_tiling`: the same two statements for Mathlib's `circulantGraph s` on `ZMod p`, with any jump set `s`. In the second, the single vertex is $0$.
 
-**Theorems 3 and 4** (`prime_circulant_hadwiger`, `prime_circulant_tiling`). The same two statements for Mathlib's circulant graph `SimpleGraph.circulantGraph s` on `ZMod p`, for a prime `p` and any jump set `s`. In Theorem 4 the single vertex is $0$.
+These are the same graphs: a vertex-transitive graph of prime order is circulant (Turner, 1967). Mathlib has no graph minors, so the statements spell out the branch sets: each connected, pairwise disjoint, pairwise joined by an edge.
 
-A vertex-transitive graph of prime order is a circulant graph (Turner, 1967), so the two pairs of theorems describe the same graphs. Theorems 1 and 2 are stated for an arbitrary finite vertex type. Theorems 3 and 4 use the concrete Mathlib graph, which is the form needed for the question below.
+## The question it answers
 
-Mathlib has no definition of a graph minor. The statements therefore spell out the standard one: a family of $n$ branch sets, each inducing a connected subgraph, pairwise disjoint, with an edge of $G$ between any two of them. The module documentation of `Challenge.lean` explains each condition.
+Costa, Luu, Wood and Yip ([arXiv:2512.17114v2](https://arxiv.org/abs/2512.17114v2), Question 4.7, page 33) ask whether the complement of $\mathrm{Cay}(\Gamma,S)$ has a $K_\chi$ minor when $\Gamma$ is an abelian group and $S$ is inverse-closed, generating and sum-free-maximal with $0\notin S$. They add that this is open even for $\Gamma=\mathbb F_p$, $p$ an odd prime.
 
-## The question this answers
+Statement 3 answers that case: yes. The complement of $\mathrm{Cay}(\mathbb F_p,S)$ is the circulant graph whose jump set is the complement of $S\cup\{0\}$. It has independence number at most 2, because a sum-free $S$ makes $\mathrm{Cay}(\mathbb F_p,S)$ triangle-free (their Lemma 4.6). This translation is not formalized.
 
-Costa, Luu, Wood and Yip ([arXiv:2512.17114v2](https://arxiv.org/abs/2512.17114v2), Question 4.7, page 33) ask the following. Let $\Gamma$ be an abelian group and $S$ an inverse-closed generating subset with $0\notin S$ that is sum-free-maximal. Does the complement of the Cayley graph $\mathrm{Cay}(\Gamma,S)$ have a $K_\chi$ minor? They add that this is open even when $\Gamma=\mathbb F_p$ for an odd prime $p$.
+Only sum-freeness is used, not maximality. The branch sets have size at most 2, which is what their Conjecture 1.10, attributed to Seymour, asks for in every graph with independence number 2.
 
-Theorem 3 answers the case $\Gamma=\mathbb F_p$: yes. The translation takes two steps, neither of which is formalized.
+## Not claimed
 
-1. The complement of $\mathrm{Cay}(\mathbb F_p,S)$ is the circulant graph on $\mathbb Z/p$ whose jump set is the complement of $S\cup\{0\}$.
-2. If $S$ is sum-free, then $\mathrm{Cay}(\mathbb F_p,S)$ has no triangle (Lemma 4.6 of the paper), so its complement has independence number at most 2.
-
-Only sum-freeness of $S$ is used. Maximality is not needed. The conclusion is also stronger than the question asks: the paper's Conjecture 1.10, which it attributes to Seymour, asks for a $K_\chi$ model with branch sets of size at most 2 in every graph with independence number 2, and Theorem 3 gives such a model for these graphs.
-
-## What is not claimed
-
-- Nothing about graphs of composite order, and nothing about Cayley graphs on abelian groups that are not of prime order. Question 4.7 stays open in general.
-- Nothing about graphs that are not vertex-transitive.
-- Not Hadwiger's conjecture in general. A preprint released by OpenAI on 23 September 2026 reports counterexamples with independence number at most 2 ([paper](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf)). It was not checked for this project and nothing here depends on it. If it is correct, the conjecture fails for some graphs with independence number 2, and the question is which classes satisfy it.
-- No claim of novelty. A targeted web search in December 2026 found no earlier proof for this class. No systematic literature search was made and no specialist was consulted.
-- No human mathematician has refereed the proof or the statements.
+- Nothing for composite order, for abelian groups that are not of prime order, or for graphs that are not vertex-transitive. Question 4.7 stays open in general.
+- Not Hadwiger's conjecture in general. An OpenAI preprint of 23 September 2026 reports counterexamples with independence number at most 2 ([paper](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf)). It was not checked for this project and nothing here depends on it.
+- Novelty. A targeted web search in December 2026 found no earlier proof for this class. No systematic literature search was made and no specialist was consulted.
 
 ## Proof outline
 
-The Lean proof follows these steps. File names are in `PrimeCirculants/`.
+Files are in `PrimeCirculants/`.
 
-1. **Reduction to $\mathbb Z/p$** (`Transitive.lean`). The automorphism group acts transitively on $p$ vertices, so by the orbit-stabilizer theorem $p$ divides its order, and by Cauchy's theorem it contains an element of order $p$. That element is a $p$-cycle. Labelling the vertices along the cycle makes adjacency depend only on the difference of labels.
-2. **Missing differences** (`Graph.lean`). Let $S$ be the set of nonzero differences that are *not* edges. Then $S=-S$, and independence number at most 2 says that $S$ is sum-free. Complete graphs and $p=2$ are handled directly (`Main.lean`). Otherwise $S$ is nonempty. Walking in steps of some $d\in S$ and pairing consecutive vertices colours $G$ with $(p+1)/2$ colours. No colour class has more than two vertices, so $\chi(G)=(p+1)/2$.
-3. **Normalization** (`Steps.lean`). Multiply all labels by a constant so that $2\in S$. Then $1\notin S$. Start from the single vertex $0$ and the unit edges $\{i,i+1\}$ for odd $i$.
+1. **Reduction to $\mathbb Z/p$** (`Transitive.lean`). By the orbit-stabilizer theorem and Cauchy's theorem, the automorphism group contains an element of order $p$, which is a $p$-cycle. Labelling the vertices along it makes adjacency depend only on the difference of labels.
+2. **Missing differences** (`Graph.lean`, `Main.lean`). Let $S$ be the set of nonzero differences that are not edges. Then $S=-S$, and independence number at most 2 says that $S$ is sum-free. Complete graphs and $p=2$ are handled directly. Otherwise, pairing consecutive vertices along steps of some $d\in S$ colours $G$ with $(p+1)/2$ colours, and no colour class has more than two vertices, so $\chi(G)=(p+1)/2$.
+3. **Choice of scale** (`choose_step` in `Steps.lean`). Multiply all labels by a constant chosen so that $2\in S$ and one of three conditions holds: (a) $3\notin S$; (b) $S$ is *rigid*: for all $a\in S$ and $2e\in S$, one of $a+e$, $a-e$ is in $S$; (c) some $t\in S$ has $t-1\notin S$ and $t+1\notin S$. Such a constant always exists. Since $2\in S$, also $1\notin S$. Start from the vertex $0$ and the unit edges $\{i,i+1\}$ for odd $i$.
 4. **Contact** (`Model.lean`). An edge $\{x,y\}$ with $y-x\notin S$ and one of $y-x\pm1$ in $S$ is joined by an edge of $G$ to every unit edge. This is where sum-freeness is used. A branch set is joined to the vertex $0$ when one of its ends is outside $S$.
-5. **Repairs** (`Switch.lean`, `Packing.lean`). A unit edge is *defective* when both ends are in $S$: it is not joined to $0$. Each defective edge is re-paired with a donor edge whose ends are both outside $S$. Each of the two new edges then has one end in $S$ and one outside. Two defective edges never need the same donor (`window_inj`), so all repairs are made at once, and the new edges are pairwise disjoint and pairwise joined.
-6. **The exceptional case** (`Rigid.lean`, `Steps.lean`). The choice of donor fails for one family of sets $S$, called rigid. A counting argument with sums of squares shows that a rigid $S$ has at most 4 elements, and then no unit edge is defective.
-7. **Back to $G$** (`Minor.lean`). Undo the scaling, check that each pair is an edge, that the branch sets are disjoint and cover all $p$ vertices.
+5. **Repairs** (`Switch.lean`, `Packing.lean`). A unit edge is *defective* when both ends are in $S$: it is not joined to $0$. A defective edge is re-paired with a *donor*, a unit edge with both ends outside $S$, so that each of the two new edges has one end in $S$ and one outside. The three conditions on the scale supply the donors. If $3\notin S$, the donor of $\{i,i+1\}$ is the next unit edge $\{i+2,i+3\}$. If $3\in S$ and $S$ is rigid, a sum-of-squares count shows that $S$ has at most 4 elements (`rigid_bound`), and then no unit edge is defective. If $3\in S$ and (c) holds, the donor starts at $i+t$, $i+t-1$ or $i+t+1$. Two defective edges never need the same donor (`window_inj`), so all repairs are made at once.
+6. **Back to $G$** (`Minor.lean`). Undo the scaling and check that the branch sets are edges of $G$, pairwise disjoint, pairwise joined, and cover all $p$ vertices.
 
 The proof uses no computer search and no `native_decide`.
 
-## How this was made
+## How it was made
 
-This work was done with AI assistance, from OpenAI's Codex and Anthropic's Claude. The mathematics and all the Lean code were produced by these AI agents. The human author, Alejandro Alvarez, chose the problem, directed the agents and is responsible for the submission.
-
-- The proof and the library `PrimeCirculants/` were written by an AI coding agent (model `gpt-6.2-astra`, in OpenAI's Codex Desktop) between 8 and 10 December 2026.
-- `Challenge.lean`, `Solution.lean`, the metadata and this README were written by a second AI agent (model `claude-fable-5-2`, in Claude Code) on 10 December 2026. It also read the statements against the Mathlib definitions and against the paper.
+- The proof and the library `PrimeCirculants/` were written by an AI agent (model `gpt-6.2-astra`, in OpenAI's Codex Desktop) between 8 and 10 December 2026.
+- `Challenge.lean`, `Solution.lean`, the metadata and this README were written by a second AI agent (model `claude-fable-5-2`, in Claude Code). It also read the statements against the Mathlib definitions and against the paper.
+- No human wrote or refereed the proof, the Lean code or the statements.
 
 `formalization.yaml` records the same facts in structured form.
 
@@ -70,57 +60,29 @@ This work was done with AI assistance, from OpenAI's Codex and Anthropic's Claud
 | [`comparator.json`](comparator.json) | Names the four theorems and the three permitted axioms. |
 | [`formalization.yaml`](formalization.yaml) | Sources, authorship, automation, review status, limitations. |
 | [`PrimeCirculants/`](PrimeCirculants/) | The proof library, 15 files. |
-| [`Checks.lean`](Checks.lean) | Prints the main signatures and fails the build if any listed theorem uses an axiom outside the expected list. |
-| [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) | Runs Palomar's own mechanical verification on GitHub for every push to `main`. |
+| [`Checks.lean`](Checks.lean) | Fails the build if a listed theorem uses an axiom outside the expected list. |
 
-The library states its theorems with a structure `PrimeCirculants.ShallowModel G n` ([`Minor.lean`](PrimeCirculants/Minor.lean)), which packages the branch sets and the four conditions. `Solution.lean` unpacks it, so the structure does not appear in `Challenge.lean`.
+## Checks
 
-## Checks run before submission
+- **Palomar's mechanical verification** runs on GitHub for every push to `main` ([workflow](.github/workflows/palomar-preflight.yml)); the results are under the repository's Actions tab. It passed on commit `6fab6d1`: Comparator accepted the four statements, with Lean's kernel, con-ron and nanoda. Later commits changed only prose and comments.
+- **Local run**, 10 December 2026, Lean and Mathlib v4.36.0, on commit `8c061f2`: `lake build` passed, the 17 axiom guards in `Checks.lean` passed, and `lake comparator` accepted the four statements without its sandbox. Only `propext`, `Classical.choice` and `Quot.sound` are used.
 
-Run on 10 December 2026 on a copy of this repository, with Lean v4.36.0 and Mathlib v4.36.0 (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`). Mathlib was not rebuilt: an existing build of that commit was used.
-
-| Check | Result |
-|---|---|
-| `lake build` (library, `Challenge`, `Solution`, `Checks`) | Passes. The only warnings are the four expected `sorry` warnings in `Challenge.lean`. |
-| Axiom guards in `Checks.lean` | All 17 pass. The 15 clique-minor theorems, the four compared ones included, depend only on `propext`, `Classical.choice` and `Quot.sound`. Two auxiliary lemmas depend only on `propext`. |
-| `lake comparator` of Lean v4.36.0, with `nanoda` and `con-ron` as extra kernels | Accepted. The four statements in `Solution` match those in `Challenge`, no other axiom is used, and Lean's kernel, nanoda and con-ron each accept the exported proof (con-ron: 11,400 declarations). |
-| Source rules | All 19 `.lean` files start with `module`, and the longest has 169 lines. `Challenge.lean` has 169 lines, imports only `Mathlib` and declares only theorems. There is no `native_decide`, no `axiom`, and no `sorry` outside `Challenge.lean`. |
-| Metadata | `formalization.yaml` validates against the v0.4 schema and was checked against Palomar's rules for sources, classification codes and the licence file. |
-
-The comparator was run with `--inadvisably-no-sandbox`, because its sandbox needs Linux. That run is a rehearsal of Palomar's check, not a substitute for it.
-
-Not checked:
-
-- Palomar's own sandboxed verification.
-- A build from a fresh clone with `lake exe cache get`, and a build of Mathlib from source.
-- The rendering of `Challenge.lean` on the registry page.
-
-The workflow in `.github/workflows/palomar-preflight.yml` runs Palomar's own mechanical verification on GitHub. It had not run when this commit was made.
-
-## Reproduce
+To repeat:
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-`lake build` compiles the library, `Challenge`, `Solution` and `Checks`. The `Challenge` target reports four expected `sorry` warnings. The `Checks` target fails if an axiom list changes.
+On Linux with `bwrap` installed, `lake comparator` then runs the comparison as Palomar does.
 
-On Linux with `bwrap` installed, Lean's own comparator can then be run as Palomar runs it:
+## Also in the library
 
-```sh
-lake comparator
-```
+Three related results, not among the compared statements. Each gives a $K_\chi$ minor with branch sets of size at most 2.
 
-## Other results in the library
-
-The library also proves three related results. They are not among the compared statements.
-
-| Theorem | Statement |
-|---|---|
-| `even_circulant_graph_hadwiger` | Every circulant graph of positive even order with independence number at most 2 has a $K_\chi$ minor with branch sets of size at most 2. |
-| `join_copies_hadwiger` | The complete join of two copies of any finite graph has such a minor. |
-| `prime_transitive_cliqueBlowup` | So does every uniform clique blow-up of a graph as in Theorem 1. |
+- `even_circulant_graph_hadwiger`: circulant graphs of positive even order with independence number at most 2.
+- `join_copies_hadwiger`: the complete join of two copies of any finite graph.
+- `prime_transitive_cliqueBlowup`: uniform clique blow-ups of the graphs above.
 
 ## References
 
@@ -131,4 +93,4 @@ The library also proves three related results. They are not among the compared s
 
 ## Licence
 
-Copyright 2026 Alejandro Alvarez. Released under the Apache License 2.0; see [`LICENSE`](LICENSE). Mathlib and the cited papers keep their own licences.
+Copyright 2026 Alejandro Alvarez. Apache License 2.0; see [`LICENSE`](LICENSE). Mathlib and the cited papers keep their own licences.

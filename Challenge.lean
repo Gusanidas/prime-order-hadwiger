@@ -7,78 +7,58 @@ public section
 /-!
 # Hadwiger's conjecture for vertex-transitive graphs of prime order with independence number at most 2
 
-Hadwiger's conjecture says that every graph `G` has the complete graph on `χ(G)` vertices as a
-minor. This file states that it holds, in a strong form, for every vertex-transitive graph `G`
-whose number of vertices is prime and whose independence number is at most 2:
+**AI-assisted work.** The proof and all the Lean code in this repository were written by AI agents
+(OpenAI's Codex and Anthropic's Claude) directed by the author. No human mathematician has
+refereed the statements or the proof. The README and `formalization.yaml` give the details.
 
-* `prime_transitive_hadwiger`: `G` has a `K_{χ(G)}` minor in which every branch set is a single
-  vertex or the two ends of an edge.
-* `prime_transitive_tiling`: if moreover the order `p` is odd and `G` is not complete, then
-  `χ(G) = (p + 1) / 2`, and the branch sets can be chosen to partition the vertex set into one
-  single vertex and `(p - 1) / 2` edges.
-* `prime_circulant_hadwiger`, `prime_circulant_tiling`: the same two statements for the circulant
-  graphs on `ZMod p`, `p` prime, in Mathlib's own definition. These are the Cayley graphs of the
-  group of prime order `p`. In the second statement the single vertex is `0`.
+Hadwiger's conjecture says that every graph `G` has the complete graph on `χ(G)` vertices as a
+minor. The four theorems below prove it, with branch sets of at most two vertices, for every
+vertex-transitive graph of prime order with independence number at most 2:
+
+* `prime_transitive_hadwiger`, `prime_transitive_tiling`: for a graph on any finite vertex type;
+* `prime_circulant_hadwiger`, `prime_circulant_tiling`: for Mathlib's circulant graphs on `ZMod p`,
+  `p` prime, which are the Cayley graphs of the group of order `p`.
 
 ## How to read the statements
 
 Everything used is a Mathlib definition; this file defines nothing.
 
-* `G.indepNum` is the independence number `α(G)`, the largest size of a set of pairwise
-  non-adjacent vertices (`SimpleGraph.indepNum`).
-* `G.chromaticNumber` is the chromatic number `χ(G)` (`SimpleGraph.chromaticNumber`). Mathlib
-  gives it values in `ℕ∞`, the natural numbers with `∞` added, so "`χ(G) = n`" is written
-  `G.chromaticNumber = ↑n` for a natural number `n`.
-* `G ≃g G` is the type of automorphisms of `G`. The hypothesis
-  `∀ x y, ∃ e : G ≃g G, e x = y` says that `G` is vertex-transitive.
+* `G.indepNum` is the independence number `α(G)` and `G.chromaticNumber` the chromatic number
+  `χ(G)`. The latter has values in `ℕ∞`, so "`χ(G) = n`" is written `G.chromaticNumber = ↑n`.
+* `∀ x y, ∃ e : G ≃g G, e x = y` says that `G` is vertex-transitive (`G ≃g G` is the type of
+  automorphisms of `G`).
 * `SimpleGraph.circulantGraph s`, for a set `s` of elements of `ZMod p`, is the graph on `ZMod p`
   in which distinct `x` and `y` are adjacent exactly when `x - y ∈ s` or `y - x ∈ s`. So `s` need
   not be symmetric and may contain `0`.
 * `⊤` is the complete graph, so `G ≠ ⊤` says that `G` is not complete.
 
-## Why the conclusion says "`G` has a `K_n` minor"
+Mathlib has no definition of a graph minor, so the statements spell one out. `G` has `K_n` as a
+minor exactly when there are `n` sets of vertices `B 0, …, B (n-1)` (the *branch sets*) with:
 
-Mathlib has no definition of a graph minor, so the statements spell one out. A graph `G` has `K_n`
-as a minor exactly when there are `n` pairwise disjoint nonempty sets of vertices `B 0, …, B (n-1)`
-(the *branch sets*) such that each `B i` induces a connected subgraph of `G`, and for any two
-different `i`, `j` some vertex of `B i` is adjacent in `G` to some vertex of `B j`. (Contract each
-`B i` to one vertex and delete every other vertex.) The four conditions on `B` in the statements
-below are these, in the same order every time:
-
-* `(G.induce (B i)).Connected`: the subgraph induced on `B i` is connected. Mathlib's `Connected`
-  includes the requirement that there is at least one vertex, so every `B i` is nonempty.
+* `(G.induce (B i)).Connected`: `B i` induces a connected subgraph. Mathlib's `Connected` includes
+  having at least one vertex, so every `B i` is nonempty.
 * `Disjoint (B i) (B j)` for `i ≠ j`: the branch sets are pairwise disjoint.
 * `∃ x ∈ B i, ∃ y ∈ B j, G.Adj x y` for `i ≠ j`: an edge of `G` joins any two branch sets.
-* `(B i).card ≤ 2`: every branch set has at most two vertices. This is more than a minor needs.
-  Together with connectedness it says that each `B i` is one vertex or two adjacent vertices.
 
-So the conclusion is a `K_{χ(G)}` model with branch sets of size at most 2. It implies the usual
-conclusion of Hadwiger's conjecture, that `G` has a `K_{χ(G)}` minor.
+The statements add `(B i).card ≤ 2`, which is more than a minor needs. With connectedness it says
+that each `B i` is one vertex or two adjacent vertices.
 
 ## Where the question comes from
 
-Costa, Luu, Wood and Yip, *Verifying Hadwiger's Conjecture for Examples of Graphs with
-`α(G) = 2`*, arXiv:2512.17114v2, Question 4.7, ask whether the complement of a Cayley graph
-`Cay(Γ, S)` on an abelian group `Γ` has a `K_χ` minor when `S` is inverse-closed, generating,
-does not contain `0` and is sum-free-maximal, and they record this as open even for the group of
-odd prime order. Such a complement is a circulant graph on `ZMod p` with independence number at
-most 2, because a Cayley graph with a sum-free connection set has no triangle. So
-`prime_circulant_hadwiger` answers the prime-order case: yes, and maximality of `S` is not
-needed. A model with branch sets of size at most 2 is what Conjecture 1.10 of the same paper,
-attributed there to Seymour, asks for in every graph with independence number 2. The passage from
-`S` to the circulant graph is not formalized here.
-
-## How this was made
-
-The proof and all the Lean code in this repository were produced with AI assistance, by OpenAI's
-Codex and Anthropic's Claude, directed by the author. No human mathematician has refereed them.
-The README and `formalization.yaml` give the details.
+Costa, Luu, Wood and Yip (arXiv:2512.17114v2, Question 4.7) ask whether the complement of a Cayley
+graph `Cay(Γ, S)` on an abelian group `Γ` has a `K_χ` minor when `S` is inverse-closed, generating,
+sum-free-maximal and does not contain `0`. They record this as open even for the group of odd
+prime order. Such a complement is a circulant graph on `ZMod p` with independence number at most
+2, because a Cayley graph with a sum-free connection set has no triangle. So
+`prime_circulant_hadwiger` answers the prime-order case: yes, and maximality of `S` is not needed.
+Branch sets of size at most 2 are what Conjecture 1.10 of the same paper, attributed there to
+Seymour, asks for. The passage from `S` to the circulant graph is not formalized here.
 
 ## Scope
 
 The vertex type `V` is a `Type` in the lowest universe. Nothing is lost: every finite graph is
-isomorphic to a graph on `Fin n`. The theorems say nothing about graphs of composite order, and
-nothing about graphs that are not vertex-transitive.
+isomorphic to a graph on `Fin n`. Nothing is claimed for graphs of composite order or for graphs
+that are not vertex-transitive.
 -/
 
 namespace PrimeOrderHadwiger

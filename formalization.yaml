@@ -5,29 +5,25 @@ version: "v0.4"
 project:
   name: "Hadwiger's conjecture for vertex-transitive graphs of prime order with independence number at most 2"
   description: >-
-    Hadwiger's conjecture says that every graph G has the complete graph on
-    chi(G) vertices as a minor, where chi(G) is the chromatic number. This
-    project proves it, in a strong form, for every vertex-transitive graph
-    with a prime number of vertices and independence number at most 2. Such a
-    graph has a clique minor of order chi(G) in which every branch set is a
-    single vertex or the two ends of an edge. If the order p is odd and the
-    graph is not complete, then chi(G) = (p + 1) / 2, and the branch sets can
-    be chosen to partition the vertex set into one vertex and (p - 1) / 2
-    edges. The theorems are stated twice: for vertex-transitive graphs on any
-    finite vertex type, and for Mathlib's circulant graphs on the integers
-    modulo a prime p, which are the Cayley graphs of the group of order p.
+    AI-assisted: the proof, the Lean code and this text were written by AI
+    agents (OpenAI's Codex and Anthropic's Claude) directed by the author. No
+    human mathematician has refereed them. Result: every vertex-transitive
+    graph G with a prime number p of vertices and independence number at most 2
+    has a clique minor of order chi(G), as Hadwiger's conjecture predicts, in
+    which every branch set is a single vertex or the two ends of an edge. If p
+    is odd and G is not complete, then chi(G) = (p + 1) / 2 and the branch sets
+    can be chosen to partition the vertex set into one vertex and (p - 1) / 2
+    edges. Both statements are given for vertex-transitive graphs on any finite
+    vertex type and for Mathlib's circulant graphs on the integers modulo p.
     The second form answers, in the affirmative, the prime-order case of
     Question 4.7 of Costa, Luu, Wood and Yip (arXiv:2512.17114), which the
     paper records as open; the maximality hypothesis of that question is not
-    needed. Graphs of composite order and graphs that are not
-    vertex-transitive are not covered. The repository also contains Lean
-    proofs of three related results that are not among the compared
-    statements: the same conclusion for circulant graphs of even order with
-    independence number at most 2, for the complete join of two copies of a
-    finite graph, and for uniform clique blow-ups of the prime-order graphs.
-    The proof was found and formalized with AI assistance (OpenAI's Codex
-    and Anthropic's Claude), directed by the author. No human mathematician
-    has refereed it.
+    needed. Not covered: graphs of composite order and graphs that are not
+    vertex-transitive. The repository also proves three related results that
+    are not among the compared statements: the same conclusion for circulant
+    graphs of even order with independence number at most 2, for the complete
+    join of two copies of a finite graph, and for uniform clique blow-ups of
+    the prime-order graphs.
   authors:
     - "Alejandro Alvarez"
   license: "Apache-2.0"
@@ -43,10 +39,9 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      The result is first presented in this repository. The proof was found
-      in December 2026 and has not been published or refereed. Whether the
-      result is new is not established: see fidelity.divergences and the
-      README.
+      First presented in this repository. The proof was found in December 2026
+      and has not been published or refereed. Whether the result is new is not
+      established: see fidelity.divergences.
   - title: "Verifying Hadwiger's Conjecture for Examples of Graphs with alpha(G) = 2"
     authors:
       - "Jofre Costa"
@@ -58,15 +53,13 @@ sources:
     location: "Question 4.7 (page 33); Conjecture 1.5 (page 2); Conjecture 1.10 (page 3); Lemma 4.6 (page 33)"
     relationship: "background"
     note: >-
-      Source of the question. Question 4.7 asks whether the complement of a
-      Cayley graph Cay(Gamma, S) on an abelian group Gamma has a clique minor
-      of order its chromatic number, when S is an inverse-closed generating
-      sum-free-maximal set not containing 0, and says this is open even for
-      Gamma the field with p elements, p an odd prime. The theorems here
-      settle that prime case and do not use maximality. The paper's
-      Conjecture 1.10, which it attributes to Seymour, asks for a model with
-      branch sets of size at most 2; the theorems here give such a model. No
-      proof from the paper is used or formalized.
+      Source of the question. Question 4.7 asks whether the complement of
+      Cay(Gamma, S), Gamma abelian, has a clique minor of order its chromatic
+      number when S is inverse-closed, generating, sum-free-maximal and does
+      not contain 0, and says this is open even for the field with p elements,
+      p an odd prime. The theorems here settle that case without maximality,
+      with branch sets of size at most 2 as in the paper's Conjecture 1.10
+      (attributed there to Seymour). No proof from the paper is used.
     author_endorsement: "not-contacted"
   - title: "A counterexample to Hadwiger's conjecture"
     authors:
@@ -76,12 +69,10 @@ sources:
     relationship: "background"
     note: >-
       Preprint dated 23 September 2026, released with a Lean formalization.
-      It reports arbitrarily large graphs with independence number at most 2
-      whose largest clique minor is smaller than their chromatic number. It is
-      cited for context only: if it is correct, Hadwiger's conjecture fails
-      for some graphs with independence number 2, and the question becomes
-      which classes of such graphs satisfy it. It was not checked for this
-      project and nothing here depends on it.
+      It reports graphs with independence number at most 2 whose largest
+      clique minor is smaller than their chromatic number. Cited for context
+      only. It was not checked for this project and nothing here depends on
+      it.
     author_endorsement: "not-contacted"
   - title: "Über eine Klassifikation der Streckenkomplexe"
     authors:
@@ -97,34 +88,32 @@ sources:
     type: "paper"
     relationship: "background"
     note: >-
-      The classical fact that a vertex-transitive graph of prime order is a
-      circulant graph. The Lean proof does not use this paper: it obtains the
-      cyclic structure from the orbit-stabilizer theorem and Cauchy's theorem
-      in Mathlib.
+      A vertex-transitive graph of prime order is a circulant graph. The Lean
+      proof does not use this paper: it gets the cyclic structure from the
+      orbit-stabilizer theorem and Cauchy's theorem in Mathlib.
 
 related_formalizations:
   - id: "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/ComparatorChallenges/HadwigerCounterexample.lean"
     relationship: "independent"
     note: >-
-      Lean statement of the 2026 counterexample preprint listed under
-      sources. It defines a clique minor by the same three conditions on
-      branch sets that are used here (each induces a connected subgraph, they
-      are pairwise disjoint, and an edge joins any two), with no bound on the
-      size of a branch set. No code is shared, and that development was not
+      Lean statement of the counterexample preprint listed under sources. It
+      defines a clique minor by the same three conditions on branch sets used
+      here (connected, pairwise disjoint, pairwise joined by an edge), with no
+      bound on their size. No code is shared, and that development was not
       built or checked for this project. No earlier formalization of the
       result proved here is known to the author.
 
 status:
   scope: >-
-    Compared by comparator.json: the four theorems of Challenge.lean. They
-    are stated with Mathlib definitions only and are proved in Solution.lean
-    from the library PrimeCirculants. Formalized in the library but not
-    compared: circulant graphs of even order, the complete join of two copies
-    of a graph, uniform clique blow-ups. Not formalized and not claimed here:
-    any circulant graph of odd composite order, any Cayley graph on a
-    non-cyclic abelian group, any graph that is not vertex-transitive, and
-    Hadwiger's conjecture in general. The vertex type is a Type in the lowest
-    universe, which loses nothing for finite graphs.
+    Compared: the four theorems of Challenge.lean, stated with Mathlib
+    definitions only and proved in Solution.lean from the library
+    PrimeCirculants. Formalized but not compared: circulant graphs of even
+    order, the complete join of two copies of a graph, uniform clique
+    blow-ups. Not formalized and not claimed: circulant graphs of odd
+    composite order, Cayley graphs on non-cyclic abelian groups, graphs that
+    are not vertex-transitive, Hadwiger's conjecture in general. The vertex
+    type is a Type in the lowest universe, which loses nothing for finite
+    graphs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -156,10 +145,9 @@ automation:
       models: ["gpt-6.2-astra"]
       framework: "Codex Desktop (OpenAI)"
       tool_setup: >-
-        An AI coding agent working in a local folder with a shell, Python,
-        Lean 4 and Mathlib. It found the proof, wrote it out informally, and
-        wrote the Lean library PrimeCirculants and the first version of
-        Checks.lean.
+        An AI coding agent with a shell, Python, Lean 4 and Mathlib. It found
+        the proof, wrote it out informally, and wrote the Lean library
+        PrimeCirculants and the first version of Checks.lean.
       cost:
         wall_time: "Lean development written between 8 and 10 December 2026"
         spend_usd: "not tracked"
@@ -169,12 +157,12 @@ automation:
       models: ["claude-fable-5-2"]
       framework: "Claude Code (Anthropic)"
       tool_setup: >-
-        An AI coding agent. On 10 December 2026 it wrote Challenge.lean,
-        Solution.lean, comparator.json, this file and the README; restated
-        the library's theorems without project definitions; read the
-        statements against the Mathlib definitions and against Question 4.7
-        as printed in arXiv:2512.17114v2; and ran the local checks listed in
-        the README.
+        An AI coding agent. On 10 and 11 December 2026 it wrote
+        Challenge.lean, Solution.lean, comparator.json, this file and the
+        README; restated the library's theorems without project definitions;
+        read the statements against the Mathlib definitions and against
+        Question 4.7 as printed in arXiv:2512.17114v2; and ran the local
+        checks listed in the README.
       cost:
         wall_time: "a few hours"
         spend_usd: "not tracked"
@@ -182,29 +170,29 @@ automation:
       prompting_notes: "Prompt logs are not included in the repository."
   spend_usd: "not tracked (subscription-based usage)"
   notes: >-
-    This work was done with AI assistance, from OpenAI's Codex and
-    Anthropic's Claude. The mathematics and all the Lean code were produced
-    by these AI agents. The human author chose the problem, directed the
-    agents and is responsible for the submission. Exploratory computer searches on small cases preceded
-    the proof; the Lean proof does not use them.
+    AI-assisted work. The mathematics, all the Lean code and the prose were
+    written by AI agents (OpenAI's Codex and Anthropic's Claude). The human
+    author chose the problem, directed the agents and is responsible for the
+    submission. No human wrote or refereed the proof. Exploratory computer
+    searches on small cases preceded the proof; the Lean proof does not use
+    them.
 
 fidelity:
   divergences: >-
-    No published proof is being formalized, so there is no source text to
-    diverge from. Compared with Question 4.7 of arXiv:2512.17114v2: (1) only
-    groups of prime order are covered, not general abelian groups; (2) the
-    hypotheses are weaker, since any jump set giving independence number at
-    most 2 is allowed, with no maximality or generation condition; (3) the
-    conclusion is stronger, since every branch set has at most two vertices;
-    (4) the question is phrased for the complement of Cay(F_p, S) with S
-    sum-free, while the Lean statements are phrased for a circulant graph
-    with independence number at most 2. Passing between the two uses that
-    the complement of Cay(F_p, S) is the circulant graph whose jump set is
-    the complement of S and 0, and that a Cayley graph with a sum-free
-    connection set is triangle-free. This short step is not formalized.
-    Novelty: unknown. A targeted web search in December 2026 found no earlier
-    proof for this class of graphs, but no systematic search of the
-    literature was made and no specialist was consulted.
+    No published proof is formalized, so there is no source text to diverge
+    from. Compared with Question 4.7 of arXiv:2512.17114v2: (1) only groups
+    of prime order are covered; (2) the hypotheses are weaker: any jump set
+    giving independence number at most 2, with no maximality or generation
+    condition; (3) the conclusion is stronger: every branch set has at most
+    two vertices; (4) the question is about the complement of Cay(F_p, S)
+    with S sum-free, the Lean statements about a circulant graph with
+    independence number at most 2. Passing between the two uses that the
+    complement of Cay(F_p, S) is the circulant graph whose jump set is the
+    complement of S and 0, and that a sum-free connection set gives a
+    triangle-free Cayley graph. This step is not formalized. Novelty:
+    unknown. A targeted web search in December 2026 found no earlier proof
+    for this class; no systematic literature search was made and no
+    specialist was consulted.
 
 review:
   status: "agent-reviewed"
@@ -216,8 +204,7 @@ review:
     statements against the Mathlib definitions of circulantGraph, indepNum,
     chromaticNumber, induce and Connected, including the boundary cases
     (order 2, complete graphs, nonempty branch sets), and against the text of
-    Question 4.7. The checks that were run by machine are listed in the
-    README under "Checks run before submission".
+    Question 4.7. The machine checks are listed in the README under "Checks".
 
 alignment:
   namespace: "PrimeOrderHadwiger"
